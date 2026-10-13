@@ -1,0 +1,40 @@
+# Types de comptes possibles (même valeurs que l'enum Java AccountType)
+enum AccountType {
+    CURRENT_ACCOUNT
+    SAVING_ACCOUNT
+}
+
+# Un compte bancaire tel que renvoyé au client (champs de CompteDTO).
+# Le "!" veut dire "obligatoire" (jamais null).
+type Compte {
+    numeroCompte: String
+    prenom: String
+    nom: String
+    email: String
+    solde: Float!
+    type: AccountType
+}
+
+# Données à envoyer pour créer un compte.
+# numeroCompte n'y est pas : il est généré par le service.
+input CompteInput {
+    prenom: String!
+    nom: String!
+    email: String!
+    solde: Float!
+    type: AccountType!
+}
+
+# Requêtes de lecture
+type Query {
+    # Renvoie la liste de tous les comptes
+    comptes: [Compte]
+    # Renvoie un compte à partir de son id (erreur si introuvable)
+    compteById(id: ID!): Compte
+}
+
+# Requêtes d'écriture
+type Mutation {
+    # Crée un compte et renvoie le compte créé
+    createCompte(compte: CompteInput!): Compte
+}
